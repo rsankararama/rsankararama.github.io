@@ -1,0 +1,30 @@
+---
+const links = [
+  ['Experience', '#experience'],
+  ['Projects', '#projects'],
+  ['Skills', '#skills'],
+  ['Contact', '#contact'],
+];
+---
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#main">Rahul Ram</a>
+    <ul>
+      {links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
+  a { text-decoration: none; padding-block: 0.6rem; }
+  a:hover { color: var(--amber); }
+  .brand { font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+  ul { display: flex; gap: clamp(0.9rem, 3vw, 2.25rem); font-size: 0.95rem; }
+  @media (max-width: 30rem) {
+    ul { font-size: 0.875rem; }
+    li:nth-child(3) { display: none; }
+  }
+</style>

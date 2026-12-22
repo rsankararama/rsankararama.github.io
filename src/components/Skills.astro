@@ -1,0 +1,26 @@
+---
+import { skills } from '../data/skills';
+---
+
+<section id="skills" class="section">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <dl>
+      {skills.map((s) => (
+        <div data-reveal>
+          <dt>{s.group}</dt>
+          <dd>{s.items.join(', ')}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  section { background: var(--bg-lift); }
+  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem clamp(2rem, 4vw, 4rem); margin-top: 3.5rem; }
+  dt { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+  dd { color: var(--ink-soft); line-height: 1.75; }
+  @media (max-width: 60rem) { dl { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 38rem) { dl { grid-template-columns: 1fr; gap: 2rem; } }
+</style>

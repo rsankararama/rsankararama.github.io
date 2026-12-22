@@ -1,0 +1,27 @@
+---
+import { profile } from '../data/profile';
+---
+
+<div class="welcome" aria-hidden="true">
+  <div class="lattice">{Array.from({ length: 15 * 9 }, () => <i />)}</div>
+  <div class="greeting">
+    <div class="word">{[...'Hello'].map((c) => <span class="letter">{c}</span>)}</div>
+    <p>I’m {profile.name}</p>
+  </div>
+</div>
+
+<style>
+  .welcome { display: none; position: fixed; inset: 0; z-index: 30; place-items: center; text-align: center; background: var(--deep); color: var(--bg); overflow: hidden; }
+  /* If the main script never loads, the panel still clears itself. */
+  :global(.welcoming) .welcome { display: grid; animation: clear 0s 8s forwards; }
+  @keyframes clear { to { visibility: hidden; } }
+  .lattice { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(15, 1fr); place-items: center; mask-image: radial-gradient(ellipse at center, #0003 25%, #000 85%); }
+  .lattice i { width: 5px; height: 5px; border-radius: 50%; background: var(--bg); opacity: 0.22; }
+  .lattice i:nth-child(11n) { background: var(--peach); opacity: 0.6; }
+  /* Hidden until welcome.ts has set the letters' starting positions. */
+  .greeting { visibility: hidden; position: relative; padding-inline: var(--gutter); }
+  .word { font-size: min(26vw, 17rem); line-height: 1; font-weight: 650; letter-spacing: -0.05em; }
+  .letter { display: inline-block; }
+  .letter:last-child { color: var(--peach); }
+  p { margin-top: 1.25rem; font-size: clamp(1.1rem, 2vw, 1.5rem); }
+</style>

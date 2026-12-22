@@ -1,0 +1,37 @@
+---
+const stats = [
+  { value: '20K+', label: 'research records made searchable through one API layer at Los Alamos' },
+  { value: '12K+', label: 'records moved from manual handling to automated pipelines' },
+  { value: '60%', label: 'less GPU memory measured in LLM training benchmarks at Binghamton' },
+];
+---
+
+<section class="wrap impact" aria-labelledby="impact-title">
+  <h2 id="impact-title">From scattered records to structured data</h2>
+  <div class="field" data-field></div>
+  <p class="soft caption">Each dot stands for 50 research records.</p>
+  <dl>
+    {stats.map((s) => (
+      <div data-reveal>
+        <dt>{s.label}</dt>
+        <dd class="num">{s.value}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  .impact { position: relative; padding-block: var(--section); }
+  h2 { max-width: 14ch; }
+  /* The canvas in index.astro settles its 400 dots into this box. */
+  .field { aspect-ratio: 40 / 10; margin-top: 3rem; }
+  .caption { margin-top: 1rem; }
+  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); margin-top: 3.5rem; }
+  dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.75rem; }
+  dd { font-size: clamp(2.75rem, 6vw, 5rem); line-height: 1; font-weight: 500; }
+  dt { max-width: 26ch; }
+  @media (max-width: 48rem) {
+    .field { aspect-ratio: 1; }
+    dl { grid-template-columns: 1fr; }
+  }
+</style>

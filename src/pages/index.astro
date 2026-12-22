@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Welcome from '../components/Welcome.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Impact from '../components/Impact.astro';
+import Experience from '../components/Experience.astro';
+import Education from '../components/Education.astro';
+import FeaturedProjects from '../components/FeaturedProjects.astro';
+import MoreProjects from '../components/MoreProjects.astro';
+import Skills from '../components/Skills.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<Base>
+  <Welcome />
+  <Nav />
+  <main id="main">
+    <div class="intro">
+      <canvas class="records" aria-hidden="true"></canvas>
+      <Hero />
+      <Impact />
+    </div>
+    <Experience />
+    <Education />
+    <FeaturedProjects />
+    <MoreProjects />
+    <Skills />
+  </main>
+  <Contact />
+</Base>
+
+<style>
+  .intro { position: relative; }
+  .records { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>

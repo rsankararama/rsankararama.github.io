@@ -1,0 +1,85 @@
+---
+import { featured } from '../data/projects';
+---
+
+<section id="projects" class="section">
+  <div class="wrap">
+    <h2>Selected projects</h2>
+    <div class="stack">
+      {featured.map((p) => (
+        <article>
+          <div class="copy">
+            <h3>{p.title}</h3>
+            <p class="summary">{p.summary}</p>
+            <ul>{p.points.map((pt) => <li>{pt}</li>)}</ul>
+            <p class="tech">{p.tech.join(', ')}</p>
+            {p.link && <a class="button" href={p.link}>View on GitHub</a>}
+          </div>
+          <div class="chart">
+            {p.chart.kind === 'bars' ? (
+              <dl>
+                {p.chart.bars.map((b) => (
+                  <div>
+                    <dt>{b.label}</dt>
+                    <dd>
+                      <span class="num">{b.value}%</span>
+                      <span class="track" aria-hidden="true"><span class="bar" style={`width:${b.value}%`} /></span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <>
+                <p class="num headline">{p.chart.headline}</p>
+                <div class="dots" aria-hidden="true" style={`--cols:${p.chart.total === 100 ? 20 : 7}; --size:${p.chart.total === 100 ? '100%' : '17rem'}`}>
+                  {Array.from({ length: p.chart.total }, (_, i) => (
+                    <i class:list={{ on: p.chart.kind === 'dots' && i < p.chart.filled }} />
+                  ))}
+                </div>
+              </>
+            )}
+            <p class="caption">{p.chart.caption}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .stack { display: grid; gap: 2rem; margin-top: 3.5rem; }
+  article {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 5rem);
+    padding: clamp(1.5rem, 4vw, 3.5rem); border-radius: 1.25rem;
+    background: var(--deep); color: var(--bg-lift); transform-origin: top;
+  }
+  article:nth-child(2) { background: var(--sage); color: var(--ink); }
+  article:nth-child(3) { background: var(--moss); }
+  .copy { display: flex; flex-direction: column; align-items: flex-start; }
+  h3 { font-size: clamp(1.9rem, 3.6vw, 3.1rem); }
+  .summary { margin-top: 1.25rem; font-size: 1.15rem; max-width: 34rem; }
+  ul { display: grid; gap: 0.5rem; margin-block: 1.5rem; }
+  li { padding-left: 1.1rem; position: relative; }
+  li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: currentColor; opacity: 0.6; }
+  .tech { margin-top: auto; opacity: 0.8; }
+  .button { margin-top: 1.25rem; border-color: currentColor; }
+  .button:hover { background: var(--amber); border-color: var(--amber); color: var(--bg-lift); }
+  .chart { display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
+  dl { display: grid; gap: 1.4rem; }
+  dl > div { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; align-items: baseline; }
+  dd { display: contents; }
+  dd .num { font-size: 1.5rem; }
+  .track { grid-column: 1 / -1; height: 0.5rem; border-radius: 1rem; background: #ffffff24; overflow: hidden; }
+  .bar { display: block; height: 100%; border-radius: inherit; background: var(--peach); transform-origin: left; }
+  .headline { font-size: clamp(3.5rem, 8vw, 6.5rem); line-height: 1; font-weight: 500; }
+  .dots { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 0.4rem; width: 100%; max-width: var(--size); }
+  .dots i { aspect-ratio: 1; border-radius: 50%; border: 1px solid currentColor; opacity: 0.55; }
+  .dots i.on { background: var(--amber); border-color: var(--amber); opacity: 1; }
+  article:nth-child(3) .dots i.on { background: var(--bg); border-color: var(--bg); }
+  .caption { font-size: 0.95rem; opacity: 0.85; }
+  @media (max-width: 56rem) { article { grid-template-columns: 1fr; } }
+  /* Cards only stack where a whole card fits on screen. */
+  @media (min-width: 56.01rem) and (min-height: 44rem) {
+    article { position: sticky; top: 5.5rem; min-height: 33rem; }
+  }
+</style>

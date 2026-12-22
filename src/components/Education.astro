@@ -1,0 +1,27 @@
+---
+import { education } from '../data/profile';
+---
+
+<section class="wrap" aria-labelledby="education-title">
+  <h2 id="education-title">Education</h2>
+  <ul>
+    {education.map((e) => (
+      <li data-reveal>
+        <h3>{e.degree}</h3>
+        <p>{e.school}</p>
+        <p class="num soft">{e.dates}</p>
+        <p class="num soft">GPA {e.gpa}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  section { display: grid; grid-template-columns: 1fr 2fr; gap: 2.5rem; padding-bottom: var(--section); }
+  h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+  ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  h3 { font-size: 1.4rem; margin-bottom: 0.6rem; }
+  .num { font-size: 0.9rem; }
+  @media (max-width: 56rem) { section { grid-template-columns: 1fr; } }
+  @media (max-width: 36rem) { ul { grid-template-columns: 1fr; } }
+</style>

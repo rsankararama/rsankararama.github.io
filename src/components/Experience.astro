@@ -1,0 +1,69 @@
+---
+import { experience } from '../data/experience';
+---
+
+<section id="experience" class="wrap section">
+  <h2>Experience</h2>
+  <div class="timeline">
+  <div class="rail" aria-hidden="true"></div>
+  <ol>
+    {experience.map((job, i) => (
+      <li data-reveal>
+        <details open={i === 0}>
+          <summary>
+            <span class="num dates">{job.dates}</span>
+            <span class="title">
+              <h3>{job.company}</h3>
+              {job.roles.map((r) => <span>{r.title}</span>)}
+              <span class="soft">{job.place}</span>
+            </span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="roles">
+            {job.roles.map((r) => (
+              <div>
+                {job.roles.length > 1 && (
+                  <div class="role">
+                    <h4>{r.title}</h4>
+                    <span class="num soft">{r.dates}</span>
+                  </div>
+                )}
+                <ul>{r.points.map((p) => <li>{p}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </details>
+      </li>
+    ))}
+  </ol>
+  </div>
+</section>
+
+<style>
+  ol { list-style: none; padding: 0; }
+  .timeline { position: relative; padding-left: clamp(1.5rem, 3vw, 2.5rem); margin-top: 3.5rem; border-left: 1px solid var(--line); }
+  .rail { position: absolute; left: -2px; top: 0; width: 3px; height: 100%; background: var(--amber); transform-origin: top; }
+  ol > li + li { border-top: 1px solid var(--line); }
+  summary { display: grid; grid-template-columns: 13rem 1fr 1.5rem; gap: 1rem 2rem; align-items: baseline; padding-block: 1.75rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .dates { font-size: 0.9rem; }
+  .title { display: grid; gap: 0.3rem; }
+  h3 { font-size: clamp(1.35rem, 2.4vw, 1.9rem); transition: color 0.25s; }
+  summary:hover h3 { color: var(--amber); }
+  .toggle { position: relative; align-self: center; width: 1.1rem; height: 1.1rem; }
+  .toggle::before, .toggle::after { content: ''; position: absolute; inset: calc(50% - 1px) 0 auto; height: 2px; background: currentColor; transition: transform 0.3s; }
+  .toggle::after { transform: rotate(90deg); }
+  [open] .toggle::after { transform: rotate(0); }
+  .roles { display: grid; gap: 2rem; max-width: 46rem; margin-left: 15rem; padding-bottom: 2.25rem; }
+  .role { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; margin-bottom: 0.9rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); }
+  h4 { font-size: 1.1rem; font-weight: 600; line-height: 1.3; }
+  .role .num { font-size: 0.85rem; }
+  ul { display: grid; gap: 0.75rem; }
+  ul li { position: relative; padding-left: 1.25rem; }
+  ul li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--green); }
+  @media (max-width: 56rem) {
+    summary { grid-template-columns: 1fr 1.25rem; }
+    .dates { grid-column: 1 / -1; }
+    .roles { margin-left: 0; }
+  }
+</style>

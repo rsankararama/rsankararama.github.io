@@ -1,0 +1,48 @@
+---
+import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/spline-sans-mono';
+import 'lenis/dist/lenis.css';
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+const title = `${profile.name} | ${profile.role}`;
+const description =
+  'AI Engineer and Forward Deployed Engineer building LLM tools, APIs and full-stack applications. Currently working at Los Alamos National Laboratory. Open to new roles and relocation.';
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: ['AI Engineer', 'Forward Deployed Engineer'],
+  sameAs: [profile.linkedin, profile.github],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#eae8e0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script is:inline>
+      // Runs before first paint. Deep links and reduced motion go straight to the page.
+      if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('welcoming');
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+    <script>
+      import '../scripts/motion';
+      import '../scripts/filter';
+    </script>
+  </body>
+</html>
