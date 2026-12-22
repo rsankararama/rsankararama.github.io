@@ -48,10 +48,24 @@ import { profile } from '../data/profile';
   .portrait :global(.slice img) { mix-blend-mode: multiply; }
   .portrait :global(.amber) { background: #f3c7b0; }
   .portrait :global(.green) { background: #bfdccf; }
-  @media (max-width: 56rem) {
+  /* Upright phones and tablets: one column, photo first so the first screen has a face and a name. */
+  @media (max-width: 56rem) and (orientation: portrait), (max-width: 35rem) {
     .grid { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; }
-    .copy { padding-block: 2.5rem 1rem; }
-    h1 { font-size: min(13vw, 6rem); }
-    .portrait { justify-self: stretch; width: 100%; max-width: 32rem; margin-top: 1.5rem; }
+    .copy { padding-block: 1.5rem 0; }
+    h1 { font-size: min(12.5vw, 6rem); }
+    .role { margin-top: 1rem; }
+    .actions { margin-block: 1.5rem 1.25rem; }
+    .actions .button { flex: 1 1 auto; justify-content: center; }
+    /* Height follows the screen, so short and tall phones both keep the name in view. */
+    .portrait { order: -1; justify-self: center; width: 100%; max-width: 32rem; height: clamp(14rem, 42svh, 36rem); aspect-ratio: auto; margin-top: 0.5rem; }
+  }
+  /* Phones on their side: keep two columns and fit them to the short screen. */
+  @media (min-width: 35.01rem) and (max-height: 32rem) and (orientation: landscape) {
+    h1 { font-size: clamp(2.25rem, 6.8vw, 4rem); }
+    .copy { padding-block: 1.25rem; }
+    .role { margin-top: 0.75rem; font-size: 1.2rem; }
+    .intro-text { font-size: 1rem; }
+    .actions { margin-block: 1rem; }
+    .portrait { width: min(100%, calc((100svh - 6rem) * 0.8)); align-self: start; position: sticky; top: 5rem; margin-top: 1rem; }
   }
 </style>
