@@ -34,6 +34,7 @@ npm run dev
 | Colors and fonts | `src/styles/global.css` |
 | Portrait | `src/assets/portrait.jpg` |
 | Resume | `public/Rahul-Ram-Sankararaman-Resume.pdf` |
+| Image shown when the link is shared (1200 × 630) | `public/link-preview.jpg` |
 
 Each section of the page has its own file in `src/components/`, and the animations are in `src/scripts/`.
 
