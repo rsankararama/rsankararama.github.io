@@ -1,12 +1,14 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import { createEntrance } from './entrance';
 import { createGlitch } from './glitch';
+import { flyName, showName, trackSection } from './nav';
 import { createRecords } from './records';
 import { playWelcome } from './welcome';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const field = document.querySelector<HTMLElement>('[data-field]')!;
 const records = createRecords(
@@ -26,6 +28,8 @@ mm.add('(prefers-reduced-motion: reduce)', () => {
     records.draw(1, 0);
   };
   render();
+  showName();
+  trackSection(false);
   const observer = new ResizeObserver(render);
   observer.observe(document.querySelector('.intro')!);
   return () => observer.disconnect();
@@ -91,7 +95,28 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     if (dots.length) gsap.from(dots, { scale: 0, duration: 0.4, ease: 'power2.out', stagger: { amount: 0.8 }, scrollTrigger: chart });
   });
 
+  // Closing section: the panel opens like a card, then its words come into focus.
+  gsap.fromTo(
+    '#contact',
+    { clipPath: 'inset(6% 3% 0% 3% round 40px)' },
+    { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'bottom bottom', scrub: true } },
+  );
+  const closing = SplitText.create('#contact h2', { type: 'words' });
+  gsap
+    .timeline({
+      scrollTrigger: { trigger: '#contact', start: 'clamp(top 50%)' },
+      defaults: { filter: 'blur(14px)', autoAlpha: 0, duration: 0.9, ease: 'power2.out', clearProps: 'filter' },
+    })
+    .from(closing.words, { stagger: 0.12 }, 0)
+    .from('#contact .invite', {}, 0.45)
+    .from('#contact .email', {}, 0.65)
+    .from('#contact li', { stagger: 0.08 }, 0.8);
+
+  const landName = flyName();
+  trackSection(true);
+
   return () => {
+    landName();
     gsap.ticker.remove(raf);
     gsap.ticker.remove(drawRecords);
     observer.disconnect();

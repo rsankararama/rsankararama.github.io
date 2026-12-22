@@ -2,10 +2,14 @@
 import { profile } from '../data/profile';
 ---
 
-<footer id="contact" class="section">
+<div class="end">
+<footer id="contact" data-section="Contact" class="section">
   <div class="wrap">
     <p class="status">{profile.status} <span>{profile.relocation}</span></p>
-    <h2>Have a problem worth solving? Let’s talk.</h2>
+    <h2>Have something in mind?</h2>
+    <p class="invite">
+      Whether it’s an interesting opportunity, a potential collaboration, a project, or simply a conversation, I’d love to hear from you.
+    </p>
     <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
     <ul>
       <li><a href={`tel:${profile.phone.replace(/[^+\d]/g, '')}`}>{profile.phone}</a></li>
@@ -16,13 +20,17 @@ import { profile } from '../data/profile';
     <p class="name">{profile.name}</p>
   </div>
 </footer>
+</div>
 
 <style>
+  /* Shows around the footer while motion.ts opens it to full width. */
+  .end { background: var(--bg-lift); }
   footer { background: var(--deep); color: var(--bg); padding-bottom: 2.5rem; }
   .status::before { background: #8fbba9; }
   .status span { opacity: 0.75; }
-  h2 { max-width: 15ch; margin-block: 1.5rem 2.5rem; font-size: clamp(2.5rem, 7vw, 5.5rem); }
-  .email { font-size: clamp(1.05rem, 2.6vw, 1.9rem); font-weight: 550; color: var(--peach); overflow-wrap: anywhere; }
+  h2 { max-width: 12ch; margin-block: 1.5rem; font-size: clamp(2.5rem, 7vw, 5.5rem); }
+  .invite { max-width: 36rem; margin-bottom: 2.5rem; font-size: 1.15rem; }
+  .email { font-size: clamp(0.9rem, 0.6rem + 1.75vw, 1.9rem); font-weight: 550; color: var(--peach); overflow-wrap: anywhere; }
   ul { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 2rem; }
   li a { display: inline-block; padding-block: 0.5rem; }
   a:hover { color: var(--bg-lift); }

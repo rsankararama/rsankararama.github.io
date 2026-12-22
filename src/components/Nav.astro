@@ -9,7 +9,10 @@ const links = [
 
 <header>
   <nav class="wrap" aria-label="Main">
-    <a class="brand" href="#main">Rahul Ram</a>
+    <a class="brand" href="#main" aria-label="Rahul Ram, back to top">
+      <span class="me">Rahul Ram</span>
+      <span class="where" aria-hidden="true"><span></span></span>
+    </a>
     <ul>
       {links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
     </ul>
@@ -21,10 +24,20 @@ const links = [
   nav { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
   a { text-decoration: none; padding-block: 0.6rem; }
   a:hover { color: var(--amber); }
-  .brand { font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+  /* scripts/nav.ts brings the name in from the hero and keeps the section current. */
+  .brand { display: flex; align-items: center; white-space: nowrap; }
+  .me { font-weight: 650; letter-spacing: -0.02em; font-kerning: none; transform-origin: left center; }
+  .where { display: flex; overflow: clip; }
+  .where span { display: block; color: var(--amber); font-weight: 550; }
+  header[data-in-section] .where::before { content: '/'; margin-inline: 0.5rem; color: var(--ink-soft); }
   ul { display: flex; gap: clamp(0.9rem, 3vw, 2.25rem); font-size: 0.95rem; }
   @media (max-width: 30rem) {
     ul { font-size: 0.875rem; }
     li:nth-child(3) { display: none; }
   }
+  /* No room for both on phones: the section takes the name's place. */
+  @media (max-width: 40rem) {
+    header[data-in-section] .me, header[data-in-section] .where::before { display: none; }
+  }
+  @media (max-width: 22rem) { .where { display: none; } }
 </style>

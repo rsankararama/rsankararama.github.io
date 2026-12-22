@@ -9,7 +9,7 @@ export const profile = {
   phone: '+1 (607) 727-5399',
   linkedin: 'https://www.linkedin.com/in/rahul-ram-s/',
   github: 'https://github.com/rsankararama',
-  resume: '/Rahul-Ram-Sankararaman-Resume.pdf',
+  resume: import.meta.env.BASE_URL + 'Rahul-Ram-Sankararaman-Resume.pdf',
 };
 
 export const education = [
