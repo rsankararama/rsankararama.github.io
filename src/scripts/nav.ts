@@ -6,21 +6,26 @@ gsap.registerPlugin(ScrollTrigger);
 const header = document.querySelector<HTMLElement>('header')!;
 const me = header.querySelector<HTMLElement>('.me')!;
 const label = header.querySelector<HTMLElement>('.where span')!;
+const brand = header.querySelector<HTMLElement>('.brand')!;
 const bigName = document.querySelector<HTMLElement>('.hero .line')!;
+// Until the name is (nearly) home, phones keep the bar to one row. See Nav.astro.
+const oneRow = (on: boolean) => header.toggleAttribute('data-unnamed', on);
 const fontSize = (el: Element) => parseFloat(getComputedStyle(el).fontSize);
 // Scroll distance at which the big name reaches the middle of the bar.
 const distance = () => {
   const box = bigName.getBoundingClientRect();
-  return box.top + scrollY + box.height / 2 - header.offsetHeight / 2;
+  return box.top + scrollY + box.height / 2 - brand.offsetTop - brand.offsetHeight / 2;
 };
 
 /** The hero's "Rahul Ram" shrinks into the bar as it scrolls up to it. */
 export function flyName() {
-  const swap = (flying: boolean) => {
+  const swap = (progress: number) => {
+    const flying = progress > 0;
     gsap.set(me, { autoAlpha: flying ? 1 : 0 });
+    oneRow(progress < 0.9);
     gsap.set(bigName, { opacity: flying ? 0 : 1 });
   };
-  swap(false);
+  swap(0);
   gsap.fromTo(
     me,
     { y: distance, scale: () => fontSize(bigName) / fontSize(me), letterSpacing: '-0.05em' },
@@ -34,20 +39,25 @@ export function flyName() {
         end: distance,
         scrub: true,
         invalidateOnRefresh: true,
-        onUpdate: (self) => swap(self.progress > 0),
-        onRefresh: (self) => swap(self.progress > 0),
+        onUpdate: (self) => swap(self.progress),
+        onRefresh: (self) => swap(self.progress),
       },
     },
   );
   return () => {
     gsap.set([me, bigName], { clearProps: 'all' });
+    oneRow(false);
   };
 }
 
 /** Without motion, the name simply appears once the big one is gone. */
 export function showName() {
   gsap.set(me, { autoAlpha: 0 });
-  ScrollTrigger.create({ start: distance, end: () => ScrollTrigger.maxScroll(window) + 1, onToggle: (self) => gsap.set(me, { autoAlpha: self.isActive ? 1 : 0 }) });
+  oneRow(true);
+  ScrollTrigger.create({ start: distance, end: () => ScrollTrigger.maxScroll(window) + 1, onToggle: (self) => {
+    gsap.set(me, { autoAlpha: self.isActive ? 1 : 0 });
+    oneRow(!self.isActive);
+  } });
 }
 
 /** Names the last section to have crossed the upper part of the screen. */

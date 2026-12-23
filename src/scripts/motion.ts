@@ -1,3 +1,4 @@
+import { createAccordion } from './accordion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -42,6 +43,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   gsap.ticker.add(raf);
   gsap.ticker.lagSmoothing(0);
 
+  const removeAccordion = createAccordion();
   const root = document.documentElement;
   const portrait = document.querySelector<HTMLElement>('.portrait')!;
   const glitch = createGlitch(portrait);
@@ -117,6 +119,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
 
   return () => {
     landName();
+    removeAccordion();
     gsap.ticker.remove(raf);
     gsap.ticker.remove(drawRecords);
     observer.disconnect();

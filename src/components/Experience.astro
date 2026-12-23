@@ -54,6 +54,8 @@ import { experience } from '../data/experience';
   .toggle::before, .toggle::after { content: ''; position: absolute; inset: calc(50% - 1px) 0 auto; height: 2px; background: currentColor; transition: transform 0.3s; }
   .toggle::after { transform: rotate(90deg); }
   [open] .toggle::after { transform: rotate(0); }
+  /* Added by scripts/accordion.ts while a job eases shut. */
+  :global(.closing) .toggle::after { transform: rotate(90deg); }
   .roles { display: grid; gap: 2rem; max-width: 46rem; margin-left: 15rem; padding-bottom: 2.25rem; }
   .role { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; margin-bottom: 0.9rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); }
   h4 { font-size: 1.1rem; font-weight: 600; line-height: 1.3; }

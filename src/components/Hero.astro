@@ -56,9 +56,11 @@ import { profile } from '../data/profile';
     .role { margin-top: 1rem; }
     .actions { margin-block: 1.5rem 1.25rem; }
     .actions .button { flex: 1 1 auto; justify-content: center; }
-    /* Height follows the screen, so short and tall phones both keep the name in view. */
-    .portrait { order: -1; justify-self: center; width: 100%; max-width: 32rem; height: clamp(14rem, 42svh, 36rem); aspect-ratio: auto; margin-top: 0.5rem; }
+    /* Same 4:5 framing as desktop; only the size changes, so hair and neck are never cropped. */
+    .portrait { order: -1; justify-self: center; width: min(100%, 32rem, 48svh); margin-top: 0.5rem; }
   }
+  /* Narrow phones: the header leaves its second row free at the top, so the hero moves up into it. */
+  @media (max-width: 30rem) { .hero { margin-top: -1.75rem; } }
   /* Phones on their side: keep two columns and fit them to the short screen. */
   @media (min-width: 35.01rem) and (max-height: 32rem) and (orientation: landscape) {
     h1 { font-size: clamp(2.25rem, 6.8vw, 4rem); }

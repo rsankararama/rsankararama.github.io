@@ -31,17 +31,20 @@ const links = [
   .where span { display: block; color: var(--amber); font-weight: 550; }
   header[data-in-section] .where::before { content: '/'; margin-inline: 0.5rem; color: var(--ink-soft); }
   ul { display: flex; gap: clamp(0.9rem, 3vw, 2.25rem); font-size: 0.95rem; }
+  /* Phones: links on top, the name on its own row below, so all four links fit. */
   @media (max-width: 30rem) {
-    ul { font-size: 0.875rem; }
-    li:nth-child(3) { display: none; }
+    nav { flex-direction: column-reverse; align-items: stretch; justify-content: center; gap: 0; height: 5.5rem; }
+    .brand { min-height: 1.75rem; }
+    ul { justify-content: space-between; font-size: 0.875rem; }
+    li a { display: block; }
+    /* Before the name arrives the bar is one row: no blank strip above the links.
+       The backdrop is its own layer so it can shrink without moving the page. */
+    header { background: none; backdrop-filter: none; }
+    header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); transition: bottom 0.25s; }
+    header[data-unnamed]::before { bottom: 1.75rem; }
   }
-  /* No room for both on phones: the section takes the name's place. */
-  @media (max-width: 40rem) {
+  /* One row but no room for both: the section takes the name's place. */
+  @media (min-width: 30.01rem) and (max-width: 40rem) {
     header[data-in-section] .me, header[data-in-section] .where::before { display: none; }
-  }
-  /* The narrowest phones: tighten so the name and links never touch. */
-  @media (max-width: 22rem) {
-    .brand { font-size: 0.875rem; }
-    ul { font-size: 0.8125rem; gap: 0.65rem; }
   }
 </style>
